@@ -1,0 +1,41 @@
+#!/bin/sh
+# memory-kit pre-commit hook -- refuse a commit that touches the memory tree while the lint
+# fails (kit #76, proven in esl-desk; #22 before it).
+#
+# Turn it on in a home that vendors the kit at memory-kit/:
+#
+#   git config core.hooksPath memory-kit/lint/hooks
+#
+# core.hooksPath replaces .git/hooks: a home with hooks there already (a pre-push, say) moves
+# them beside this one or calls this file from its own pre-commit instead.
+#
+# The home is the folder that holds the kit (memory-kit/ sits at the home root); its memory
+# directory comes from memory_dir in memory-kit.conf (default: memory). The hook runs only
+# when a staged path lies in that directory, and calls the lint with no mode flag, so the
+# home's own mode decides: gate refuses, gauge (a home still clearing adoption debt) lets the
+# commit through. It checks the working tree, as the lint does.
+#
+# Why a hook and not a line in a script: two commits in esl-desk went past a closed gate
+# because the check ran inside `lint --gate | tail -1 && git commit` -- the pipe's exit code
+# was tail's. A hook cannot be piped around.
+set -u
+HOOKS=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+LINT=$(dirname "$HOOKS")
+HOME_DIR=$(dirname "$(dirname "$LINT")")
+
+memdir=memory
+if [ -f "$HOME_DIR/memory-kit.conf" ]; then
+  v=$(sed -n 's/^memory_dir:[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$HOME_DIR/memory-kit.conf" | head -n 1)
+  [ -n "$v" ] && memdir=$v
+fi
+[ -d "$HOME_DIR/$memdir" ] || exit 0
+
+prefix=$(git -C "$HOME_DIR/$memdir" rev-parse --show-prefix 2>/dev/null) || exit 0
+git diff --cached --name-only | awk -v p="$prefix" 'index($0, p) == 1 { f = 1 } END { exit !f }' || exit 0
+
+if out=$(sh "$LINT/memory-lint.sh" "$HOME_DIR" 2>&1); then
+  exit 0
+fi
+printf '%s\n' "$out" | grep -E 'FAIL|Gate closed|Refusing' >&2
+echo "pre-commit: the memory lint fails -- commit refused (memory-kit/lint/hooks/pre-commit)" >&2
+exit 1

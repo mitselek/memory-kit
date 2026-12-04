@@ -33,6 +33,14 @@ so a fixture inside a vendored kit is linted as itself. `tools/obligations-due.p
 **A gate must pass on the tree it is introduced to.** A lint that fails on day one teaches
 `--no-verify`.
 
+## The pre-commit hook
+
+`hooks/pre-commit` refuses a commit that touches the home's memory directory while the lint
+fails, printing the FAIL lines. Turn it on with `git config core.hooksPath memory-kit/lint/hooks`.
+It finds the home as the folder that holds `memory-kit/`, reads `memory_dir` from its conf, and
+runs the lint with no mode flag, so a home in gauge is not blocked. Tested by `pre-commit-test.sh`
+(run by `run-fixtures.sh`). Kit #76.
+
 ## What is a failure and what is a note
 
 Failures are shape: a cap exceeded, a ref outside the grammar, a missing or unknown key, a

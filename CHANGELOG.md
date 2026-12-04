@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.0-alpha.27 -- 2026-12-04 -- gate the commit
+
+Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
+state-what-is 0.1.0 (all unchanged).
+
+No data step. Optional: a home turns the hook on with one git setting.
+
+- **`lint/hooks/pre-commit`** (#76 from esl-desk, which proved it; #22 from hr2 before it). A
+  commit that touches the home's memory directory is refused while the lint fails, with the FAIL
+  lines printed. Two ways past a gate kept in scripts, both seen in homes: a lint only at push
+  time let an over-cap row sit in a local commit (hr2), and `lint --gate | tail -1 && git commit`
+  took tail's exit code, so two commits went past a closed gate (esl-desk, 03.12). Turn it on with
+  `git config core.hooksPath memory-kit/lint/hooks`. The hook finds the home as the folder that
+  holds `memory-kit/`, reads `memory_dir` from its conf, and runs the lint with no mode flag, so a
+  home in gauge is not blocked. `core.hooksPath` replaces `.git/hooks`: a home with hooks there
+  moves them beside this one or calls it from its own. Six cases in `lint/pre-commit-test.sh`,
+  run by `run-fixtures.sh`. `ADOPTION.md` Phase 5 and `lint/README.md` say how.
+
 ## v0.1.0-alpha.26 -- 2026-11-03 -- fixes from the fleet, a capped keep-warm, state-what-is
 
 Plugin versions this release: obligations-pane 0.7.1, watch **0.9.0**, kit-update 0.3.3,

@@ -105,6 +105,13 @@ else
   fail=$((fail+1)); echo "SCANNER FAIL     adapters/claude-code/state-what-is/tests/scan-test.py:"; printf '%s\n' "$out" | tail -n 15 | sed 's/^/    /'
 fi
 
+# The pre-commit hook (kit #76) refuses a failing memory tree, and only that, in a throwaway home.
+if out=$(sh "$DIR/pre-commit-test.sh" 2>&1); then
+  pass=$((pass+1))
+else
+  fail=$((fail+1)); echo "HOOK FAIL        lint/pre-commit-test.sh:"; printf '%s\n' "$out" | tail -n 15 | sed 's/^/    /'
+fi
+
 # The caps the skeleton READMEs state are the caps in caps.yaml (kit #65).
 if out=$(python3 "$KIT/tools/caps-docs-test.py" 2>&1); then
   pass=$((pass+1))
