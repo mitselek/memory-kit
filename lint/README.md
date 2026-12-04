@@ -38,8 +38,10 @@ so a fixture inside a vendored kit is linted as itself. `tools/obligations-due.p
 `hooks/pre-commit` refuses a commit that touches the home's memory directory while the lint
 fails, printing the FAIL lines. Turn it on with `git config core.hooksPath memory-kit/lint/hooks`.
 It finds the home as the folder that holds `memory-kit/`, reads `memory_dir` from its conf, and
-runs the lint with no mode flag, so a home in gauge is not blocked. Tested by `pre-commit-test.sh`
-(run by `run-fixtures.sh`). Kit #76.
+runs the lint with no mode flag, so a home in gauge is not blocked. It fails closed: a memory
+directory it cannot find refuses every commit, with the reason. A home with hooks of its own calls
+this file from its own hooks folder; nothing of the home's goes into `hooks/`. Tested by
+`pre-commit-test.sh` (run by `run-fixtures.sh`). Kit #76.
 
 ## What is a failure and what is a note
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.1.0-alpha.28 -- 2026-12-04 -- the hook, mended
+
+Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
+state-what-is 0.1.0 (all unchanged).
+
+No data step. A home on alpha.27 with the hook on should take this.
+
+- **The pre-commit hook no longer skips a non-ASCII memory path.** Git quotes such names in
+  `diff --name-only` (`"memory/\303\265petus.md"`), so a commit staging only, say, an Estonian-named
+  memory file went through unchecked. The hook reads the names with `-z`. Test case 7.
+- **It fails closed.** A memory directory it cannot find, or one outside the work tree, refused
+  nothing and passed silently; now it refuses every commit and names the folder. Test case 8.
+- **Wording.** alpha.27 told homes with hooks of their own to move them "beside" the kit's hook,
+  which is inside the vendored kit and against rule 1. The hook header, `ADOPTION.md` and
+  `lint/README.md` now say: keep your own hooks folder, point `core.hooksPath` there, and call
+  `memory-kit/lint/hooks/pre-commit` from your pre-commit.
+- Found reviewing alpha.27 the same day, before any home but the household had taken it.
+
 ## v0.1.0-alpha.27 -- 2026-12-04 -- gate the commit
 
 Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
@@ -15,7 +33,7 @@ No data step. Optional: a home turns the hook on with one git setting.
   `git config core.hooksPath memory-kit/lint/hooks`. The hook finds the home as the folder that
   holds `memory-kit/`, reads `memory_dir` from its conf, and runs the lint with no mode flag, so a
   home in gauge is not blocked. `core.hooksPath` replaces `.git/hooks`: a home with hooks there
-  moves them beside this one or calls it from its own. Six cases in `lint/pre-commit-test.sh`,
+  keeps its own hooks folder and calls this one from it (wording mended in alpha.28). Six cases in `lint/pre-commit-test.sh`,
   run by `run-fixtures.sh`. `ADOPTION.md` Phase 5 and `lint/README.md` say how.
 
 ## v0.1.0-alpha.26 -- 2026-11-03 -- fixes from the fleet, a capped keep-warm, state-what-is

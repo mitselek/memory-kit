@@ -112,8 +112,9 @@ home to bypass it, and the kit is finished there.
 `git config core.hooksPath memory-kit/lint/hooks`. It refuses a commit that touches the memory
 directory while the lint fails, and follows the home's mode, so gauge lets the commit through.
 A gate written into a script can be piped around (`lint --gate | tail -1 && git commit` takes
-tail's exit code); a hook cannot. A home with hooks in `.git/hooks` already moves them beside
-it, or calls `memory-kit/lint/hooks/pre-commit` from its own pre-commit.
+tail's exit code); a hook cannot. A home with hooks of its own never puts them in
+`memory-kit/lint/hooks` (that is the vendored kit, rule 1): it keeps its own hooks folder, points
+`core.hooksPath` there, and calls `memory-kit/lint/hooks/pre-commit` from its pre-commit.
 
 **Where the gate and the pane look.** The home is the folder holding `memory-kit.conf`; its
 `memory_dir` (default `memory`) names the memory directory inside it. Neither tool follows the

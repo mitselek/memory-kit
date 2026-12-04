@@ -6,8 +6,9 @@
 #
 #   git config core.hooksPath memory-kit/lint/hooks
 #
-# core.hooksPath replaces .git/hooks: a home with hooks there already (a pre-push, say) moves
-# them beside this one or calls this file from its own pre-commit instead.
+# core.hooksPath replaces .git/hooks. A home with hooks of its own (a pre-push, say) never puts
+# them in here -- this folder is the vendored kit (rule 1); it keeps its own hooks folder,
+# points core.hooksPath there, and calls this file from its pre-commit.
 #
 # The home is the folder that holds the kit (memory-kit/ sits at the home root); its memory
 # directory comes from memory_dir in memory-kit.conf (default: memory). The hook runs only
@@ -28,10 +29,15 @@ if [ -f "$HOME_DIR/memory-kit.conf" ]; then
   v=$(sed -n 's/^memory_dir:[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$HOME_DIR/memory-kit.conf" | head -n 1)
   [ -n "$v" ] && memdir=$v
 fi
-[ -d "$HOME_DIR/$memdir" ] || exit 0
+# Fail closed: a hook that cannot find what it guards says so and refuses; it never passes quietly.
+refuse() { echo "pre-commit: $1 -- commit refused (memory-kit/lint/hooks/pre-commit)" >&2; exit 1; }
+[ -d "$HOME_DIR/$memdir" ] || refuse "no memory directory '$memdir' in $HOME_DIR"
+prefix=$(git -C "$HOME_DIR/$memdir" rev-parse --show-prefix 2>/dev/null) ||
+  refuse "$HOME_DIR/$memdir is not inside a git work tree"
 
-prefix=$(git -C "$HOME_DIR/$memdir" rev-parse --show-prefix 2>/dev/null) || exit 0
-git diff --cached --name-only | awk -v p="$prefix" 'index($0, p) == 1 { f = 1 } END { exit !f }' || exit 0
+# -z: names unquoted, so a non-ASCII path (git quotes those by default) still matches.
+git diff --cached --name-only -z | tr '\0' '\n' |
+  awk -v p="$prefix" 'index($0, p) == 1 { f = 1 } END { exit !f }' || exit 0
 
 if out=$(sh "$LINT/memory-lint.sh" "$HOME_DIR" 2>&1); then
   exit 0

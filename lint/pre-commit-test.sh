@@ -53,5 +53,21 @@ git -C "$home" add memory-kit.conf; git -C "$home" commit -q --no-verify -m conf
 echo "# touch" >> "$home/mem/scratchpad.yaml"
 if commit "mem"; then bad "memory_dir: mem was ignored"; else ok; fi
 
+# 7. a staged file with a non-ASCII name is in scope (git quotes such paths by default)
+git -C "$home" checkout -q -- mem/scratchpad.yaml
+cp "$KIT/fixtures/invalid/record-over-char-cap/memory/scratchpad.yaml" "$home/mem/scratchpad.yaml"
+git -C "$home" add mem/scratchpad.yaml; git -C "$home" commit -q --no-verify -m "bad tree" >/dev/null 2>&1
+echo "õpetus" > "$home/mem/õpetus.txt"
+git -C "$home" add "mem/õpetus.txt"
+if git -C "$home" commit -q -m "estonian" >"$T/out" 2>&1; then bad "a non-ASCII memory path slipped past"; else ok; fi
+git -C "$home" reset -q
+
+# 8. a memory_dir that does not exist is refused loudly, never skipped
+printf 'memory_dir: nowhere\nmode: gate\n' > "$home/memory-kit.conf"
+git -C "$home" add memory-kit.conf
+if git -C "$home" commit -q -m "lost" >"$T/out" 2>&1; then bad "a missing memory dir passed silently"; else
+  grep -q 'nowhere' "$T/out" && ok || bad "missing memory dir refused without naming it"
+fi
+
 echo "pre-commit hook: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
