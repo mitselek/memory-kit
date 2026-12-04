@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.1.0-alpha.29 -- 2026-12-04 -- the upgrade steps
+
+Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
+state-what-is 0.1.0 (all unchanged).
+
+No data step.
+
+- **`UPGRADE.md` gains the steps alpha.27 and alpha.28 left out** (mvox, Palestrina). kit-update
+  reads the target release's `UPGRADE.md` and wants a "no data step" entry for every step on the
+  path; without them it stopped homes at alpha.26 ("UPGRADE.md has no entry for 0.1.0-alpha.26 ->
+  0.1.0-alpha.27"). Releases are never retagged, so the entries ride on this one.
+- **A release check:** `run-fixtures.sh` now fails when `UPGRADE.md` has no entry ending at the
+  kit's `VERSION`, so a release cannot ship without its step again.
+
 ## v0.1.0-alpha.28 -- 2026-12-04 -- the hook, mended
 
 Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,

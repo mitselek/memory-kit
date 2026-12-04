@@ -143,6 +143,15 @@ else
   fail=$((fail+1)); echo "STALE CAPS       $stale"
 fi
 
+# Every release carries its UPGRADE.md step: kit-update refuses a path with a step missing (mvox
+# stopped at alpha.26 when alpha.27 and alpha.28 shipped without theirs).
+ver=$(head -n 1 "$KIT/VERSION")
+if grep -qF -- "-> $ver:**" "$KIT/UPGRADE.md"; then
+  pass=$((pass+1))
+else
+  fail=$((fail+1)); echo "NO UPGRADE STEP  UPGRADE.md has no '... -> $ver:' entry"
+fi
+
 # The lint banner names the kit's VERSION, the one place the version lives (kit #26).
 want="memory-kit lint $(head -n 1 "$KIT/VERSION") -- "
 if "$DIR/memory-lint.sh" "$KIT/fixtures/valid/minimal" --gate 2>&1 | head -n 1 | grep -qF -- "$want"; then

@@ -242,6 +242,16 @@ A major means data shape changed. The kit ships `migrations/<version>/` for exac
   `watch_idle_repeat: true` whose sessions can sit idle for days declares
   `watch_idle_repeat_max: 20` (`CONTEXT.md`); a home that wants the state-what-is skill runs
   `claude plugin marketplace update memory-kit` and `claude plugin install state-what-is@memory-kit`.
+- **0.1.0-alpha.26 -> 0.1.0-alpha.27:** no data step, no plugin update. Pull and lint. Optional:
+  the pre-commit hook, `git config core.hooksPath memory-kit/lint/hooks` (`lint/README.md`). A
+  home with hooks of its own keeps its own hooks folder and calls the kit's hook from it. Prefer
+  going on to alpha.28: alpha.27's hook skips non-ASCII memory paths.
+- **0.1.0-alpha.27 -> 0.1.0-alpha.28:** no data step, no plugin update. Pull and lint. The hook
+  now checks non-ASCII memory paths and refuses, naming the folder, when it cannot find the
+  memory directory.
+- **0.1.0-alpha.28 -> 0.1.0-alpha.29:** no data step, no plugin update. Pull and lint. Only
+  this file and a release check changed: alpha.27 and alpha.28 shipped without their entries
+  here, so kit-update stopped short of them.
 
 ## Always
 
