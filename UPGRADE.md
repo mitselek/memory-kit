@@ -252,6 +252,9 @@ A major means data shape changed. The kit ships `migrations/<version>/` for exac
 - **0.1.0-alpha.28 -> 0.1.0-alpha.29:** no data step, no plugin update. Pull and lint. Only
   this file and a release check changed: alpha.27 and alpha.28 shipped without their entries
   here, so kit-update stopped short of them.
+- **0.1.0-alpha.29 -> 0.1.0-alpha.30:** no data step, no plugin update. Pull and lint. The
+  history was rewritten to drop Claude attribution lines (see `HISTORY.md`); a squash subtree
+  pull is unaffected (rehearsed). Old `git-subtree-split:` hashes resolve via `history-map.txt`.
 
 ## Always
 

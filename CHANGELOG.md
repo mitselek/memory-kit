@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.0-alpha.30 -- 2026-12-06 -- the history, cleaned
+
+Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
+state-what-is 0.1.0 (all unchanged).
+
+No data step.
+
+- **The history was rewritten once** to drop AI-tool attribution lines (`Claude-Session:`) from
+  116 commit and 9 tag messages. Trees, authors, dates and tag placement are unchanged; every hash
+  from the first changed commit onward is new. `HISTORY.md` says what changed and what to do with
+  a clone; `history-map.txt` maps every old hash to its new one.
+- Old hashes cited in this file and in issues are left as written; the map resolves them.
+
 ## v0.1.0-alpha.29 -- 2026-12-04 -- the upgrade steps
 
 Plugin versions this release: obligations-pane 0.7.1, watch 0.9.0, kit-update 0.3.3,
